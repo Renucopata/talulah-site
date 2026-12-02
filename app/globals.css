@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+/* Talulah — strict black on white. No dark mode by brand decision. */
+@theme {
+  --color-ink: #0a0a0a;
+  --color-paper: #ffffff;
+  --color-bone: #f6f6f4;
+  --color-ash: #8a8a8a;
+  --color-line: #e4e4e1;
+
+  --animate-marquee: marquee var(--marquee-duration, 30s) linear infinite;
+  --animate-marquee-rev: marquee var(--marquee-duration, 30s) linear infinite reverse;
+  --animate-ping-slow: ping-slow 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes ping-slow {
+    0% { transform: scale(1); opacity: 0.45; }
+    80%, 100% { transform: scale(1.9); opacity: 0; }
+  }
+}
+
+/* `inline` so utilities reference the next/font variables (set on <body>) directly. */
+@theme inline {
+  --font-display: var(--font-anton), "Impact", sans-serif;
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+html {
+  color-scheme: light;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+/* Grid paper, as in the IG "Horarios" story */
+.bg-grid {
+  background-color: var(--color-paper);
+  background-image:
+    linear-gradient(to right, rgb(10 10 10 / 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(10 10 10 / 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Ticket perforation: punched half-circles on both sides of a vertical tear line */
+.perforation {
+  background-image: radial-gradient(circle, var(--color-ink) 1.5px, transparent 1.6px);
+  background-size: 2px 10px;
+  background-repeat: repeat-y;
+}
+
+/* Postage-stamp frame: ink band with paper-colored holes; the inner card covers the middle,
+   leaving a perforated edge. */
+.postage {
+  padding: 6px;
+  background-color: var(--color-ink);
+  background-image: radial-gradient(circle, var(--color-paper) 3.2px, transparent 3.6px);
+  background-size: 11px 11px;
+  background-position: -5.5px -5.5px;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* Intro overlay is skipped for the rest of the session (flag set by an inline script in <head>). */
+html[data-intro-seen] [data-intro] {
+  display: none;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
